@@ -1,0 +1,4 @@
+Start Hall|Zulu Hall
+Start Hall|Alpha Hall
+Alpha Hall|Finish Hall
+Zulu Hall|Finish Hall
