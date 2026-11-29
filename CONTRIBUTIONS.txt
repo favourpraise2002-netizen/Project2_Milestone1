@@ -45,6 +45,10 @@ GitHub branch: ken-campus-graph
 
 GitHub commit: Add disconnected campus graph BFS test
 
+Final contribution — ken-final-graph
+
+I added BFS shortest path and the connectivity report. I reviewed the graph display, degree counts, and BFS reachability and ran all 11 Milestone 1 tests again. I corrected the shortest-path output label to match the assignment’s “Number of connections” example. I also tested the Library-to-Gym tie and made my own test to confirm that the order of connections decides which route BFS picks.
+
 ## Ademola — Department Tree and Main Menu
 
 **Work completed:**
