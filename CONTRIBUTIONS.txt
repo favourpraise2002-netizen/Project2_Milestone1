@@ -1,10 +1,36 @@
-# PROJECT 2 MILESTONE 1 — CONTRIBUTIONS
+PROJECT 2 — SMART CAMPUS NAVIGATION AND FACILITY ANALYTICS SYSTEM
+CONTRIBUTIONS
 
-**Group Members:** Favour, Ken, Ademola
+Group members: Favour Oviosa, Ken, and Ademola
 
-## Favour — Facilities, Hash Table Testing, and Repository Setup
+FINAL SUBMISSION — FAVOUR OVIOSA
+Final facilities searches and category report tested on CELL16: November 29, 2026.
+Facilities, facility searches, and category report
 
-**Work completed:**
+Individual reflection:
+I worked on facility name search, category search, and the facility category report. On CELL16, I checked that searching for "Room 101" returned both rooms in file order and that the category report counted "Computer Lab" and "computer lab" together. When I reviewed test_results.txt, I found that running the tests had overwritten some of our earlier testing notes. I restored those notes from Git and saved the new results alongside them.
+
+Files changed:
+- include/FacilityDatabase.h
+- src/FacilityDatabase.cpp
+- test_results.txt
+
+Branch: favour-final-facilities
+Pull request: https://github.com/favourpraise2002-netizen/Project2_Milestone1/pull/3
+
+Commits:
+- 1487cfd — Recorded the CELL16 baseline before making final facilities changes. All 11 Milestone 1 smoke tests passed.
+- 15d2a7b — Added the facility category report and recorded CELL16 results for sample data, mixed capitalization, and an empty facilities file.
+- 7ba76ad — Added facility name and category searches and recorded CELL16 results for matching, missing, and blank inputs.
+
+Testing scope:
+I tested all three final facilities features on CELL16 using a temporary menu. Testing through options 3, 4, and 16 of the combined final menu is still pending.
+
+
+MILESTONE 1 — CONTRIBUTIONS
+
+FAVOUR — FACILITIES, HASH TABLE TESTING, AND REPOSITORY SETUP
+
 - Created the Project 2 Milestone 1 GitHub repository.
 - Uploaded and organized the provided project files.
 - Compiled the C++ project on UNT CELL16.
@@ -15,54 +41,41 @@
 - Ran all 11 automated tests successfully.
 - Updated test_results.txt with CELL16 testing evidence.
 
-**Files:** test_results.txt, repository setup files.
+Files: test_results.txt and repository setup files.
+GitHub commits: Initial project uploads and CELL16 testing documentation update.
 
-**GitHub commits:** Initial project uploads and CELL16 testing documentation update.
 
-## Ken — Campus Graph and BFS
+KEN — CAMPUS GRAPH AND BFS
 
-Work completed:
-
-Reviewed CampusGraph.cpp and CampusGraph.h.
-
-Checked building and connection validation.
-
-Tested graph display, building degrees, and BFS.
-
-Verified that isolated and unknown buildings were handled correctly.
-
-Created a disconnected graph test with 4 buildings and 2 connections.
-
-Confirmed that BFS reached only 2 of the 4 buildings when starting from Building A.
-
-Ran all 11 automated tests successfully on my Mac.
-
-Committed and pushed my test files to GitHub.
+- Reviewed CampusGraph.cpp and CampusGraph.h.
+- Checked building and connection validation.
+- Tested graph display, building degrees, and BFS.
+- Verified that isolated and unknown buildings were handled correctly.
+- Created a disconnected graph test with four buildings and two connections.
+- Confirmed that BFS reached only two of the four buildings when starting from Building A.
+- Ran all 11 automated tests successfully on his Mac.
+- Committed and pushed his test files to GitHub.
 
 Files: testdata/ken_disconnected/
-
 GitHub branch: ken-campus-graph
-
 GitHub commit: Add disconnected campus graph BFS test
 
-## Ademola — Department Tree and Main Menu
 
-**Work completed:**
+ADEMOLA — DEPARTMENT TREE AND MAIN MENU
+
 - Implemented the DepartmentTree class with its structure and methods.
-- Added DepartmentTree header and implementation files.
-- Cleaned up the main.cpp file.
+- Added the DepartmentTree header and implementation files.
+- Cleaned up main.cpp.
 - Merged contributions into the main branch.
-- Final integrated project passed all 11 automated smoke tests on UNT CELL16.
+- The integrated Milestone 1 project passed all 11 automated smoke tests on UNT CELL16.
 
-**Files:** DepartmentTree.h, DepartmentTree.cpp, main.cpp, related src/ files.
+Files: DepartmentTree.h, DepartmentTree.cpp, main.cpp, and related src/ files.
+GitHub branch: ade-department-tree-menu
+GitHub commits: Implement DepartmentTree class with basic functionality;
+Add DepartmentTree header file with structure and methods;
+clean up main.cpp by removing comments.
 
-**GitHub branch:** ade-department-tree-menu
 
-**GitHub commits:** Implement DepartmentTree class with basic functionality; Add DepartmentTree header file with structure and methods; clean up main.cpp by removing comments.
+MILESTONE 1 — SHARED TESTING AND INTEGRATION
 
-## Shared Testing and Integration
-The final merged project compiled successfully on UNT CELL16 on November 8, 2026, with no compilation errors.
-
-All 11 automated smoke tests passed after Ken's and Ademola's contributions were merged into the main branch.
-
-All three group members' contributions are documented above.
+The merged Milestone 1 project compiled on UNT CELL16 on November 8, 2026, with no compilation errors. All 11 automated smoke tests passed after Ken's and Ademola's contributions were merged into the main branch.
