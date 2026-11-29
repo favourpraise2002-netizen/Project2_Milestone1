@@ -1,5 +1,6 @@
-// Purpose: Validate input facilities and search IDs using only the custom hash table.
- // Module owner: Favour (review and commit your own work).
+
+// Purpose: Validate, display, search and report facility records.
+// Module owner: Favour (review and commit your own work).
 
 #include "FacilityDatabase.h"
 #include "CampusGraph.h"
@@ -80,7 +81,7 @@ void FacilityDatabase::display() const {
     std::cout << "Total facilities: " << facilities_.size() << '\n';
 }
 
-// ID search never walks the complete facility vector, only the selected hash bucket.
+// ID search uses the custom hash table.
 void FacilityDatabase::searchID(const std::string& userInput) const {
     const auto id = upper(trim(userInput));
 
@@ -161,4 +162,56 @@ void FacilityDatabase::displayCategoryReport() const {
 
     std::cout << "------------------------\n";
     std::cout << "Total facilities: " << total << '\n';
+}
+
+// Search facilities by name.
+void FacilityDatabase::searchName(const std::string& userInput) const {
+    std::string name = upper(trim(userInput));
+
+    if (name.empty()) {
+        std::cout << "Search name cannot be empty.\n";
+        return;
+    }
+
+    int matches = 0;
+
+    for (const auto& f : facilities_) {
+        if (upper(f.name).find(name) != std::string::npos) {
+            std::cout << f.id << " | " << f.name << " | "
+                      << f.building << " | " << f.category << '\n';
+            ++matches;
+        }
+    }
+
+    if (matches == 0) {
+        std::cout << "No matching facilities found.\n";
+    }
+
+    std::cout << "Total matches: " << matches << '\n';
+}
+
+// Search facilities by category.
+void FacilityDatabase::searchCategory(const std::string& userInput) const {
+    std::string category = upper(trim(userInput));
+
+    if (category.empty()) {
+        std::cout << "Search category cannot be empty.\n";
+        return;
+    }
+
+    int matches = 0;
+
+    for (const auto& f : facilities_) {
+        if (upper(f.category) == category) {
+            std::cout << f.id << " | " << f.name << " | "
+                      << f.building << " | " << f.category << '\n';
+            ++matches;
+        }
+    }
+
+    if (matches == 0) {
+        std::cout << "No matching facilities found.\n";
+    }
+
+    std::cout << "Total matches: " << matches << '\n';
 }

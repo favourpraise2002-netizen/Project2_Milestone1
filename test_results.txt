@@ -141,3 +141,29 @@ Actual:
 No facilities available.
 Total facilities: 0
 Result: PASS
+
+Facility searches — CELL16, temporary menu, instructor data
+Inputs in order: name "lab a", name "Moon Room", category "Moon Category", blank name, blank category
+Expected:
+F004 | Computer Lab A | Science Building | Computer Lab
+Total matches: 1
+No matching facilities found.
+Total matches: 0
+No matching facilities found.
+Total matches: 0
+Search name cannot be empty.
+Search category cannot be empty.
+Actual:
+F004 | Computer Lab A | Science Building | Computer Lab
+Total matches: 1
+No matching facilities found.
+Total matches: 0
+No matching facilities found.
+Total matches: 0
+Search name cannot be empty.
+Search category cannot be empty.
+Result: PASS
+
+CELL16 facility searches — instructor data, temporary menu
+Name input: "  room 101  ". Expected: F005, F007 in order, 2 matches. Actual: F005, F007 in order, 2 matches. PASS.
+Category input: "  cLaSsRoOm  ". Expected: F005, F007, F009 in order, 3 matches. Actual: F005, F007, F009 in order, 3 matches. PASS.
