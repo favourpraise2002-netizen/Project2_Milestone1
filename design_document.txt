@@ -58,3 +58,9 @@ FacilityDatabase: facility records, file validations, display and ID lookup;
 CampusGraph: building/edge loading, adjacency, BFS and graph statistics;
 DepartmentTree: general-tree load, insertion, search and traversals;
 main: only loader coordination, prompts and numbered menu.
+
+Final facility searches and category report
+
+Name search trims spaces around the input and matches any part of a facility name, ignoring capitalization. Category search uses a complete category name and also ignores capitalization. Both searches scan the accepted facilities in file order, print every match, and show the match count. Facility ID search continues to use the custom hash table.
+
+The category report counts accepted facilities by category. It groups spellings such as "Computer Lab" and "computer lab" together and displays the spelling from the first accepted record. Each percentage is 100.0 times the category count divided by the total number of accepted facilities, displayed to one decimal place. If there are no facilities, the report displays a total of zero and returns before calculating percentages.
