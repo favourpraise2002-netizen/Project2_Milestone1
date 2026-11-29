@@ -1,50 +1,48 @@
-PROJECT 2: SMART CAMPUS NAVIGATION AND FACILITY ANALYTICS SYSTEM
-Milestone 1 starter, C++17. Group: Favour, Ken, Ademola.
+CSCE 2110 Project 2 — Smart Campus Navigation and Facility Analytics System
+Team: Favour, Ken, and Ademola
 
-Purpose:
-Load four campus data files; display facilities and hash-search facility IDs;
-display a dynamic undirected building graph and BFS reachability; manage a
-general department tree with search, hierarchy and preorder traversal.
-Only M1 features are required here. Final-only features are not implemented.
+Purpose
+This C++17 program loads campus data so users can look up facilities, explore
+connections between buildings, and browse the department hierarchy.
 
-Build (from Project2/; on a machine with g++):
+Build and run on UNT CELL
+From the project folder, run:
     make
-OR  g++ -std=c++17 -Wall -Wextra -Iinclude src/*.cpp -o campus
-
-Run (from Project2/):
     ./campus
-    ./campus data
-    ./campus testdata/collision
+
+The default input directory is data/. To use another directory, pass its path:
     ./campus testdata/validation
-    ./campus testdata/empty
-    ./campus testdata/missing
-On Windows Command Prompt, use campus.exe instead of ./campus.
-On Linux/CELL, use ./campus. Test on UNT CELL before submitting.
-To delete compiled files: make clean
 
-Directory layout:
-    include/            C++ declarations: Utils, HashTable, FacilityDatabase,
-                        CampusGraph, DepartmentTree
-    src/                C++ implementations + main.cpp
-    data/               UNCHANGED instructor-supplied four input files
-    testdata/           Our own independent collision/validation/empty/missing cases
-    tests/              Local smoke/regression test runner
-    README.txt          Build/run instructions
-    design_document.txt Data structure design decisions
-    test_results.txt    Actual local test observations
-    CONTRIBUTIONS.txt   Team ownership; update with actual contribution details
-    Makefile            Portable C++17 build rule
-    .gitignore          Excludes generated binaries and editor files
+Input files
+The program loads buildings.txt, connections.txt, facilities.txt, and
+departments.txt in that order. It skips blank lines and comments. For a
+rejected record, it prints the filename, line number, and reason. After each
+file, it reports the number of accepted and rejected records.
 
-Input order: buildings.txt, connections.txt, facilities.txt, departments.txt.
-Files are read from the optional data-directory argument (default data/).
-Malformed records produce filename, line number and reason without ending load.
-Blank lines and comments are ignored. IDs and name lookup are case-insensitive.
+Main modules
+- FacilityDatabase stores accepted facilities in file order. Name search
+  matches part of a name; category search matches a whole category. Both
+  ignore capitalization and surrounding whitespace. The category report
+  shows counts, percentages to one decimal place, and the total.
+- HashTable supports facility ID lookup. IDs are converted to uppercase.
+  The custom hash multiplies the running hash by 31, adds the next character,
+  and takes the remainder using the bucket count. Separate chaining lets
+  different IDs share a bucket without replacing earlier records.
+- CampusGraph stores buildings and walkways in an undirected adjacency
+  list. It keeps neighbors in input order so BFS visits them consistently.
+- DepartmentTree stores the department hierarchy. Each department can have
+  multiple children.
+- src/main.cpp loads the files and connects menu choices to the modules.
+  The Makefile compiles the implementations in src/ using headers in include/.
 
-Required M1 menu prints options 1 through 10. Both 10 (listed in Section
-6.9) and 0 (required by UI-7) exit cleanly.
+Testing and integration
+test_results.txt records test inputs, expected results, actual results, and
+pass/fail outcomes. The original 11 Milestone 1 smoke tests ran on CELL16.
+The name search, category search, and category report also passed separate
+CELL16 tests using a temporary menu. Final menu options 3, 4, and 16 still
+need to be checked in the combined build.
 
-IMPORTANT: These are locally tested starter files. Compile/run on UNT CELL,
-review every module as a team, and confirm actual source authorship, GitHub
-history, ZIP contents and teamwork before submitting. Do NOT upload campus
-executable; it is gitignored and excluded from the ZIP.
+Project documents
+- design_document.txt explains the data structures and algorithms.
+- CONTRIBUTIONS.txt records team members' work and reflections.
+- testdata/ contains additional inputs for checking edge cases.
