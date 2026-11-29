@@ -22,6 +22,7 @@ public:
     LoadCounts load(const std::string& path, const CampusGraph& graph);
     // Display all accepted facility records in source order.
     void display() const;
+    void displayCategoryReport() const;
     // Report format, not-found and found as separate outcomes.
     void searchID(const std::string& userInput) const;
     // Print capacity, accepted keys and collision count.
