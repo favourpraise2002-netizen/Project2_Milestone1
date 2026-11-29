@@ -97,3 +97,21 @@ Input menu lines (\n-separated): '7\nUniversity\n8\n9\n10'
 Expected: Name: University; Parent: None; Children: 0; Depth: 0; Choice: University
 Actual (confirmed excerpts): Name: University; Parent: None; Children: 0; Depth: 0; Choice: University
 Result: PASS (exit code 0)
+
+CELL16 baseline before final facilities changes
+Run: November 28, 2026 at 9:37 PM CST
+Machine: cell16-cse
+Project commit tested: 87ad5fa
+Command: python3 tests/run_tests.py
+T01 PASS Sample load summaries
+T02 PASS Facility searches: found, lowercase, invalid and missing
+T03 PASS Graph display, degrees, isolated building, BFS from library
+T04 PASS Tree root / child / missing and preorder / add
+T05 PASS Collision and duplicate ID: 2 accepted, 1 rejected, 1 collision
+T06 PASS Malformed lines, CRLF, reversed edges, unknown refs, duplicate case
+T07 PASS Empty files, empty tree root addition without parent prompt
+T08 PASS Missing file continues without crash
+T09 PASS Bad menu input/blank names recovers and returns to menu
+T10 PASS Tree rejects repeated names and unknown parents in interactive additions
+T11 PASS Root-only tree reports child count and preorder
+Passed 11/11 smoke tests
