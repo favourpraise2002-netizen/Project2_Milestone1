@@ -167,3 +167,11 @@ Result: PASS
 CELL16 facility searches — instructor data, temporary menu
 Name input: "  room 101  ". Expected: F005, F007 in order, 2 matches. Actual: F005, F007 in order, 2 matches. PASS.
 Category input: "  cLaSsRoOm  ". Expected: F005, F007, F009 in order, 3 matches. Actual: F005, F007, F009 in order, 3 matches. PASS.
+
+CELL16 memory check — facilities branch at commit 78a5137
+Tool: g++ AddressSanitizer with leak detection enabled. Valgrind was unavailable.
+Build flags: -g -fsanitize=address -fno-omit-frame-pointer
+Input: data/ with menu choices 1, 2 (F004), 8, and 10.
+Expected: Program exits successfully with no memory errors or leak reports.
+Actual: Program exited successfully. AddressSanitizer printed no diagnostics.
+Result: PASS. The combined final menu still needs a separate memory check.
