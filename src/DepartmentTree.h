@@ -1,6 +1,3 @@
-// DepartmentTree.h
-// purpose: general tree for the departments, nodes can have as many kids as they want
-// author: Ademola
 #ifndef DEPARTMENT_TREE_H
 #define DEPARTMENT_TREE_H
 #include "Utils.h"
