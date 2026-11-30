@@ -231,3 +231,12 @@ Input: Clean copy from git archive HEAD; ran make and python3 tests/run_tests.py
 Expected: Successful build and all 11 Milestone 1 smoke tests pass.
 Actual: Build succeeded. T01 through T11 passed. Result: 11/11 PASS.
 Final menu integration tests are still pending.
+
+Final menu integration — Favour, UNT CELL16, November 29, 2026
+Starting commit: c378012. Build command: make -B.
+Initial result: Build failed because option 16 called categoryReport().
+Fix: Updated the menu call to the declared method displayCategoryReport(). Rebuild passed.
+Option 3, input "room 101": Expected F005, F007 in order, 2 matches. Actual matched. PASS.
+Option 4, input "cLaSsRoOm": Expected F005, F007, F009 in order, 3 matches. Actual matched. PASS.
+Option 16, instructor data: Expected six categories, Classroom 3 (30.0%), and 10 facilities total. Actual matched. PASS.
+Option 0: Expected a clean exit. Actual: Exiting. PASS.

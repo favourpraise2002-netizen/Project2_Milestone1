@@ -99,7 +99,7 @@ int main(int argc, char* argv[]) {
             case 13: departments.displayPostorder(); break;
             case 14: departments.displayLevelOrder(); break;
             case 15: departments.displayStatistics(); break;
-            case 16: facilities.categoryReport(); break;
+            case 16: facilities.displayCategoryReport(); break;
             case 17: campus.connectivityReport(); break;
             default: std::cout << "Error: invalid menu choice.\n"; break;
         }

@@ -90,3 +90,5 @@ Favour updated design_document.txt with the facility search and category report 
 
 Favour reviewed Ken's shortest-path code in src/CampusGraph.cpp. She checked that BFS keeps the first parent assigned to each building and compared that behavior with Ken's two recorded shortest-path tie tests.
 Review: https://github.com/favourpraise2002-netizen/Project2_Milestone1/pull/4#issuecomment-7266487712
+
+Final menu integration: Ademola updated the tree and menu files. Favour ran the combined build on CELL16, identified and fixed the option 16 function-name mismatch, rebuilt successfully, and verified options 3, 4, and 16 through the final menu.
