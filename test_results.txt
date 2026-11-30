@@ -240,3 +240,9 @@ Option 3, input "room 101": Expected F005, F007 in order, 2 matches. Actual matc
 Option 4, input "cLaSsRoOm": Expected F005, F007, F009 in order, 3 matches. Actual matched. PASS.
 Option 16, instructor data: Expected six categories, Classroom 3 (30.0%), and 10 facilities total. Actual matched. PASS.
 Option 0: Expected a clean exit. Actual: Exiting. PASS.
+
+Final menu exit and recovery — UNT CELL16
+Input 18: Expected immediate exit. Actual: Exiting. PASS.
+Input 0: Expected immediate exit. Actual: Exiting. PASS.
+Input 19 followed by 0: Expected an invalid-choice error, then a clean exit.
+Actual: Error: invalid menu choice. Next choice: Exiting. PASS.

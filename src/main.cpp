@@ -25,8 +25,7 @@ static void printMenu() {
               << "15. Department statistics\n"
               << "16. Facility category report\n"
               << "17. Graph connectivity report\n"
-              << "0. Exit\nChoice: ";
-}
+              << "18. Exit\n0. Exit\nChoice: ";}
 // grabs a whole line so names with spaces work, blank names get an error
 static bool getNonblankName(const std::string& prompt, std::string& name) {
     std::cout << prompt;
@@ -42,7 +41,7 @@ static int parseChoice(const std::string& line) {
     for (char ch : s) if (ch < '0' || ch > '9') return -1;
     if (s.size() > 2) return -1;
     int choice = std::stoi(s);
-    return (choice >= 0 && choice <= 17) ? choice : -1;
+    return (choice >= 0 && choice <= 18) ? choice : -1;
 }
 // main just loads stuff and runs the menu, the classes do the real work
 int main(int argc, char* argv[]) {
@@ -61,7 +60,7 @@ int main(int argc, char* argv[]) {
         std::string input;
         if (!std::getline(std::cin, input)) { std::cout << "\nExiting.\n"; break; }
         const int choice = parseChoice(input);
-        if (choice == 0) { std::cout << "Exiting.\n"; break; }
+        if (choice == 0 || choice == 18) { std::cout << "Exiting.\n"; break; }
         std::string name, other, reason;
         switch (choice) {
             case 1: facilities.display(); break;
