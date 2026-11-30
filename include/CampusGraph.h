@@ -1,6 +1,5 @@
-// Purpose: Dynamic undirected campus graph, validation, statistics and BFS.
-// Module owner: Ken (starter interface; review, implement, and commit changes).
 #pragma once
+
 #include "Utils.h"
 #include <cstddef>
 #include <string>
@@ -8,23 +7,47 @@
 
 class CampusGraph {
 public:
-    // Read accepted vertices in the order they appear in buildings.txt.
+    // Load buildings in the order they appear in the file.
     LoadCounts loadBuildings(const std::string& path);
-    // Read undirected edges, preserving neighbor order and rejecting reverse duplicates.
+
+    // Load undirected connections in file order and reject duplicates.
     LoadCounts loadConnections(const std::string& path);
-    // Resolve a trimmed, case-insensitive building name to its canonical spelling.
+
+    // Return the stored spelling of a building name, or nullptr if unknown.
     const std::string* canonicalName(const std::string& name) const;
-    // Print vertices and neighbors in insertion order.
+
+    // Print buildings and their neighbors in insertion order.
     void display() const;
-    // Print undirected edge total and degree of each vertex.
+
+    // Print building and connection totals and each building's degree.
     void statistics() const;
-    // Queue-based breadth-first search, marking nodes when enqueued.
+
+    // Print reachable buildings and their distances from the start.
     void bfs(const std::string& startName) const;
+
+    // Print the route with the fewest connections between two buildings.
+    void shortestPath(const std::string& startName,
+                      const std::string& destinationName) const;
+
+    // Print degree leaders, isolated buildings, and the component count.
+    void connectivityReport() const;
+
     std::size_t buildingCount() const { return buildings_.size(); }
+
 private:
-    struct Building { std::string name; std::vector<std::size_t> neighbors; };
+    struct Building {
+        std::string name;
+        std::vector<std::size_t> neighbors;
+    };
+
     std::vector<Building> buildings_;
     std::size_t edgeCount_ = 0;
-    // Resolve a name to its vertex index, returning buildingCount() when missing.
+
+    // Return the building's index, or buildingCount() if unknown.
     std::size_t indexOf(const std::string& name) const;
+
+    // Return BFS visit order and record each building's first parent.
+    // A parent equal to buildingCount() marks an unvisited building.
+    std::vector<std::size_t> breadthFirst(
+        std::size_t start, std::vector<std::size_t>& parents) const;
 };
