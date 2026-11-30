@@ -1,0 +1,3 @@
+F001|Room 101 Annex|Library|Computer Lab
+F002|Room 101|Library|computer lab
+F003|ROOM 101|Library|Classroom

@@ -44,8 +44,15 @@ the sample shortest path and connectivity report, and department traversals
 and statistics on sample, empty, and root-only trees. The combined build
 also completed a scripted run with AddressSanitizer and leak detection.
 See test_results.txt for inputs, expected results, actual results, and scope.
-tests/run_tests.py is the historical Milestone 1 runner. It uses the old
-menu numbers and rewrites test_results.txt when run.
+Automated testing
+Run the complete regression and final feature test suite using:
+    make
+    python3 tests/run_tests.py
+
+The updated runner contains 29 automated tests using the Final menu.
+All 29 tests passed on UNT CELL16.
+The runner writes its results to test_results_latest.txt without
+overwriting the historical evidence in test_results.txt.
 
 Project documents
 - design_document.txt explains the data structures and algorithms.

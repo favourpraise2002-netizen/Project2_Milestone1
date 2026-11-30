@@ -1,0 +1,275 @@
+PROJECT 2 FINAL - TEST RESULTS
+Execution environment: see accompanying terminal verification.
+Command: make && python3 tests/run_tests.py
+Historical testing evidence is preserved in test_results.txt.
+
+T01: Sample load summaries
+Input directory: data
+Input menu lines (\n-separated): '0'
+Expected: buildings.txt: 7 accepted, 0 rejected; connections.txt: 6 accepted, 0 rejected; facilities.txt: 10 accepted, 0 rejected; departments.txt: 7 accepted, 0 rejected
+Actual (confirmed excerpts): buildings.txt: 7 accepted, 0 rejected; connections.txt: 6 accepted, 0 rejected; facilities.txt: 10 accepted, 0 rejected; departments.txt: 7 accepted, 0 rejected
+Result: PASS (exit code 0)
+
+T02: Facility searches: found, lowercase, invalid and missing
+Input directory: data
+Input menu lines (\n-separated): '2\nf004\n2\nF004\n2\n004\n2\nf999\n0'
+Expected: Found: F004 | Computer Lab A; Invalid ID format; Not found: no facility with ID F999
+Actual (confirmed excerpts): Found: F004 | Computer Lab A; Invalid ID format; Not found: no facility with ID F999
+Result: PASS (exit code 0)
+
+T03: Graph display, degrees, isolated building, BFS from library
+Input directory: data
+Input menu lines (\n-separated): '5\n6\n7\n Library \n7\nObservatory\n7\nMissing Hall\n0'
+Expected: Observatory: (no connections); Total buildings: 7; Total connections: 6; Engineering Building - degree 1; Reachable: 6 of 7 buildings; Reachable: 1 of 7 buildings; unknown building: Missing Hall
+Actual (confirmed excerpts): Observatory: (no connections); Total buildings: 7; Total connections: 6; Engineering Building - degree 1; Reachable: 6 of 7 buildings; Reachable: 1 of 7 buildings; unknown building: Missing Hall
+Result: PASS (exit code 0)
+
+T04: Tree root / child / missing and preorder / add
+Input directory: data
+Input menu lines (\n-separated): '10\nUniversity\n10\nComputer Science\n10\nMissing\n9\nNew Department\nUniversity\n11\n12\n0'
+Expected: Parent: None; Direct children: 2; Depth: 2; Department 'Missing' not found.; Added department: New Department;     New Department; University ->
+Actual (confirmed excerpts): Parent: None; Direct children: 2; Depth: 2; Department 'Missing' not found.; Added department: New Department;     New Department; University ->
+Result: PASS (exit code 0)
+
+T05: Collision and duplicate ID: 2 accepted, 1 rejected, 1 collision
+Input directory: testdata/collision
+Input menu lines (\n-separated): '1\n2\nf001\n2\nF014\n0'
+Expected: facilities.txt: 2 accepted, 1 rejected; Hash capacity: 17, entries: 2, collisions: 1; duplicate facility ID: F001; F001 | First Room; F014 | Second Room
+Actual (confirmed excerpts): facilities.txt: 2 accepted, 1 rejected; Hash capacity: 17, entries: 2, collisions: 1; duplicate facility ID: F001; F001 | First Room; F014 | Second Room
+Result: PASS (exit code 0)
+
+T06: Malformed lines, CRLF, reversed edges, unknown refs, duplicate case
+Input directory: testdata/validation
+Input menu lines (\n-separated): '1\n5\n11\n0'
+Expected: buildings.txt: 3 accepted, 2 rejected; connections.txt: 2 accepted, 5 rejected; facilities.txt: 3 accepted, 5 rejected; departments.txt: 3 accepted, 4 rejected; duplicate or reversed connection; unknown building: Missing Building; F004 | Lab 1 | Library; F005 | Room #5 | STUDENT UNION
+Actual (confirmed excerpts): buildings.txt: 3 accepted, 2 rejected; connections.txt: 2 accepted, 5 rejected; facilities.txt: 3 accepted, 5 rejected; departments.txt: 3 accepted, 4 rejected; duplicate or reversed connection; unknown building: Missing Building; F004 | Lab 1 | Library; F005 | Room #5 | STUDENT UNION
+Result: PASS (exit code 0)
+
+T07: Empty files, empty tree root addition without parent prompt
+Input directory: testdata/empty
+Input menu lines (\n-separated): '5\n6\n7\nLibrary\n11\n12\n9\nNew Root Name\n10\nnew root name\n0'
+Expected: No buildings available.; Total buildings: 0; No departments are loaded.; Added department: New Root Name; Parent: None; Depth: 0
+Actual (confirmed excerpts): No buildings available.; Total buildings: 0; No departments are loaded.; Added department: New Root Name; Parent: None; Depth: 0
+Result: PASS (exit code 0)
+
+T08: Missing file continues without crash
+Input directory: testdata/missing
+Input menu lines (\n-separated): '0'
+Expected: ERROR cannot open testdata/missing/connections.txt; connections.txt: 0 accepted, 0 rejected; facilities.txt: 1 accepted, 0 rejected
+Actual (confirmed excerpts): ERROR cannot open testdata/missing/connections.txt; connections.txt: 0 accepted, 0 rejected; facilities.txt: 1 accepted, 0 rejected
+Result: PASS (exit code 0)
+
+T09: Bad menu input/blank names recovers and returns to menu
+Input directory: data
+Input menu lines (\n-separated): '\nabc\n-1\n999\n2\n \n7\n \n9\n \n0'
+Expected: Error: invalid menu choice.; Error: name cannot be blank.; Exiting.
+Actual (confirmed excerpts): Error: invalid menu choice.; Error: name cannot be blank.; Exiting.
+Result: PASS (exit code 0)
+
+T10: Tree rejects repeated names and unknown parents in interactive additions
+Input directory: data
+Input menu lines (\n-separated): '9\nPhysics\nUniversity\n9\nNew Program\nUnknown Parent\n9\nNew Program\nCollege of Science\n10\nnew program\n0'
+Expected: duplicate department name 'Physics'; unknown parent 'Unknown Parent'; Added department: New Program; Parent: College of Science
+Actual (confirmed excerpts): duplicate department name 'Physics'; unknown parent 'Unknown Parent'; Added department: New Program; Parent: College of Science
+Result: PASS (exit code 0)
+
+T11: Root-only tree reports child count and preorder
+Input directory: testdata/collision
+Input menu lines (\n-separated): '10\nUniversity\n11\n12\n0'
+Expected: Department: University; Parent: None; Direct children: 0; Depth: 0; Preorder: University
+Actual (confirmed excerpts): Department: University; Parent: None; Direct children: 0; Depth: 0; Preorder: University
+Result: PASS (exit code 0)
+
+T12: Exact name, case, spaces and order
+Input directory: testdata/final_search_report
+Input menu lines (\n-separated): '3\n  rOoM 101  \n0'
+Expected: F002 | Room 101 | Library | computer lab
+F003 | ROOM 101 | Library | Classroom
+Total matches: 2
+Actual (confirmed excerpts): F002 | Room 101 | Library | computer lab
+F003 | ROOM 101 | Library | Classroom
+Total matches: 2
+Result: PASS (exit code 0)
+
+T13: Partial name rejected
+Input directory: data
+Input menu lines (\n-separated): '3\nlab a\n0'
+Expected: No matching facilities found.
+Total matches: 0
+Actual (confirmed excerpts): No matching facilities found.
+Total matches: 0
+Result: PASS (exit code 0)
+
+T14: Category matches in file order
+Input directory: data
+Input menu lines (\n-separated): '4\n  cLaSsRoOm  \n0'
+Expected: F005 | Room 101 | Engineering Building | Classroom
+F007 | Room 101 | Business Building | Classroom
+F009 | Room 205 | Science Building | Classroom
+Total matches: 3
+Actual (confirmed excerpts): F005 | Room 101 | Engineering Building | Classroom
+F007 | Room 101 | Business Building | Classroom
+F009 | Room 205 | Science Building | Classroom
+Total matches: 3
+Result: PASS (exit code 0)
+
+T15: Missing category
+Input directory: data
+Input menu lines (\n-separated): '4\nMoon Category\n0'
+Expected: No matching facilities found.
+Total matches: 0
+Actual (confirmed excerpts): No matching facilities found.
+Total matches: 0
+Result: PASS (exit code 0)
+
+T16: Sample shortest path tie
+Input directory: data
+Input menu lines (\n-separated): '8\nLibrary\nGym\n0'
+Expected: Library
+Student Union
+Gym
+Number of connections: 2
+Actual (confirmed excerpts): Library
+Student Union
+Gym
+Number of connections: 2
+Result: PASS (exit code 0)
+
+T17: Custom shortest path tie
+Input directory: testdata/ken_shortest_path_tie
+Input menu lines (\n-separated): '8\nStart Hall\nFinish Hall\n0'
+Expected: Start Hall
+Zulu Hall
+Finish Hall
+Number of connections: 2
+Actual (confirmed excerpts): Start Hall
+Zulu Hall
+Finish Hall
+Number of connections: 2
+Result: PASS (exit code 0)
+
+T18: Same building
+Input directory: data
+Input menu lines (\n-separated): '8\nLibrary\nLibrary\n0'
+Expected: Library
+Number of connections: 0
+Actual (confirmed excerpts): Library
+Number of connections: 0
+Result: PASS (exit code 0)
+
+T19: Unknown endpoints
+Input directory: data
+Input menu lines (\n-separated): '8\nMissing Start\nGym\n8\nLibrary\nMissing Destination\n0'
+Expected: unknown building: Missing Start; unknown building: Missing Destination
+Actual (confirmed excerpts): unknown building: Missing Start; unknown building: Missing Destination
+Result: PASS (exit code 0)
+
+T20: No route
+Input directory: data
+Input menu lines (\n-separated): '8\nLibrary\nObservatory\n0'
+Expected: No path from Library to Observatory.
+Actual (confirmed excerpts): No path from Library to Observatory.
+Result: PASS (exit code 0)
+
+T21: Sample tree traversals and statistics
+Input directory: data
+Input menu lines (\n-separated): '13\n14\n15\n0'
+Expected: Postorder: Computer Science -> Electrical Engineering -> College of Engineering -> Mathematics -> Physics -> College of Science -> University; Level-order: University -> College of Engineering -> College of Science -> Computer Science -> Electrical Engineering -> Mathematics -> Physics; Total departments: 7
+Leaf departments: 4
+Tree height: 2
+Max children of any department: 2
+Actual (confirmed excerpts): Postorder: Computer Science -> Electrical Engineering -> College of Engineering -> Mathematics -> Physics -> College of Science -> University; Level-order: University -> College of Engineering -> College of Science -> Computer Science -> Electrical Engineering -> Mathematics -> Physics; Total departments: 7
+Leaf departments: 4
+Tree height: 2
+Max children of any department: 2
+Result: PASS (exit code 0)
+
+T22: Empty tree
+Input directory: testdata/empty
+Input menu lines (\n-separated): '13\n14\n15\n0'
+Expected: No departments are loaded.
+Total departments: 0
+Leaf departments: 0
+Tree height: N/A
+Actual (confirmed excerpts): No departments are loaded.
+Total departments: 0
+Leaf departments: 0
+Tree height: N/A
+Result: PASS (exit code 0)
+
+T23: Root-only tree
+Input directory: testdata/collision
+Input menu lines (\n-separated): '13\n14\n15\n0'
+Expected: Postorder: University; Level-order: University; Total departments: 1
+Leaf departments: 1
+Tree height: 0
+Actual (confirmed excerpts): Postorder: University; Level-order: University; Total departments: 1
+Leaf departments: 1
+Tree height: 0
+Result: PASS (exit code 0)
+
+T24: Mixed-case categories and rounding
+Input directory: testdata/final_search_report
+Input menu lines (\n-separated): '16\n0'
+Expected: Computer Lab | 2 | 66.7%
+Classroom | 1 | 33.3%; Total facilities: 3
+Actual (confirmed excerpts): Computer Lab | 2 | 66.7%
+Classroom | 1 | 33.3%; Total facilities: 3
+Result: PASS (exit code 0)
+
+T25: Empty category report
+Input directory: testdata/empty
+Input menu lines (\n-separated): '16\n0'
+Expected: No facilities available.
+Total facilities: 0
+Actual (confirmed excerpts): No facilities available.
+Total facilities: 0
+Result: PASS (exit code 0)
+
+T26: Sample connectivity
+Input directory: data
+Input menu lines (\n-separated): '17\n0'
+Expected: Total buildings: 7
+Total connections: 6
+Highest degree (3): Student Union
+Isolated buildings: Observatory
+Connected components: 2
+Actual (confirmed excerpts): Total buildings: 7
+Total connections: 6
+Highest degree (3): Student Union
+Isolated buildings: Observatory
+Connected components: 2
+Result: PASS (exit code 0)
+
+T27: Tied highest degree
+Input directory: testdata/ken_shortest_path_tie
+Input menu lines (\n-separated): '17\n0'
+Expected: Total buildings: 4
+Total connections: 4
+Highest degree (2): Start Hall, Alpha Hall, Zulu Hall, Finish Hall
+Isolated buildings: None
+Connected components: 1
+Actual (confirmed excerpts): Total buildings: 4
+Total connections: 4
+Highest degree (2): Start Hall, Alpha Hall, Zulu Hall, Finish Hall
+Isolated buildings: None
+Connected components: 1
+Result: PASS (exit code 0)
+
+T28: Empty graph connectivity
+Input directory: testdata/empty
+Input menu lines (\n-separated): '17\n0'
+Expected: Total buildings: 0
+Total connections: 0; Connected components: 0
+Actual (confirmed excerpts): Total buildings: 0
+Total connections: 0; Connected components: 0
+Result: PASS (exit code 0)
+
+T29: Missing complete name
+Input directory: data
+Input menu lines (\n-separated): '3\nMoon Room\n0'
+Expected: No matching facilities found.
+Total matches: 0
+Actual (confirmed excerpts): No matching facilities found.
+Total matches: 0
+Result: PASS (exit code 0)
