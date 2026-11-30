@@ -1,38 +1,55 @@
-// Purpose: General academic department tree with preorder traversal and menu operations.
-// Module owner: Ademola (starter interface; review, implement, and commit changes).
-#pragma once
+#ifndef DEPARTMENT_TREE_H
+#define DEPARTMENT_TREE_H
 #include "Utils.h"
-#include <memory>
 #include <string>
 #include <vector>
 
+// one department, kids stay in the order they got added
+struct DepartmentNode {
+    std::string name;
+    DepartmentNode* parent;
+    std::vector<DepartmentNode*> children;
+    int depth;
+    DepartmentNode(const std::string& n, DepartmentNode* p, int d)
+        : name(n), parent(p), depth(d) {}
+};
+
 class DepartmentTree {
 public:
-    // Load root and children, only accepting previously loaded parents.
+    DepartmentTree();
+    ~DepartmentTree();
+    DepartmentTree(const DepartmentTree&) = delete;
+    DepartmentTree& operator=(const DepartmentTree&) = delete;
+
+    // adds a department. if the tree is empty it just becomes the root (parent gets ignored)
+    // returns false + sets error if the name is blank/duplicate or the parent doesnt exist
+    bool addDepartment(const std::string& name, const std::string& parentName,
+                       std::string& error);
+
+    // reads departments.txt, warns on bad lines, returns accepted/rejected counts
     LoadCounts load(const std::string& path);
-    // Add one department in memory, returning false and setting reason on failure.
-    bool add(const std::string& name, const std::string& parent, std::string& reason);
-    // Display name, parent, child count and depth or not-found.
-    void search(const std::string& name) const;
-    // Display hierarchy with four spaces per depth level.
-    void displayHierarchy() const;
-    // Display preorder visit sequence without indentation.
-    void printPreorder() const;
-    // Signal that an added department should be the root, with no parent prompt.
-    bool empty() const { return !root_; }
+
+    bool isEmpty() const { return root == nullptr; }
+    const DepartmentNode* find(const std::string& name) const;  // ignores caps
+
+    void searchAndDisplay(const std::string& name) const;  // TREE-4
+    void displayHierarchy() const;                         // TREE-5
+    std::vector<std::string> preorder() const;             // TREE-6
+    void displayPreorder() const;
+    std::vector<std::string> postorder() const;            // TREE-7
+    void displayPostorder() const;
+    std::vector<std::string> levelOrder() const;           // TREE-7 (uses a queue)
+    void displayLevelOrder() const;
+    void displayStatistics() const;                        // TREE-8
+
 private:
-    struct Node {
-        std::string name;
-        Node* parent;
-        std::vector<std::unique_ptr<Node>> children;
-    };
-    std::unique_ptr<Node> root_;
-    // Search a general tree for a case-insensitive name.
-    static const Node* find(const Node* node, const std::string& normalized);
-    // Mutable version used to attach children.
-    static Node* find(Node* node, const std::string& normalized);
-    // Recursively print preorder with depth-dependent indentation.
-    static void hierarchy(const Node* node, std::size_t depth);
-    // Recursively print preorder names without indentation.
-    static void preorder(const Node* node, bool& first);
+    DepartmentNode* root;
+    std::vector<DepartmentNode*> nodes;  // every node in the order added, used for searching
+
+    static void destroy(DepartmentNode* n);
+    static void printIndented(const DepartmentNode* n);
+    static void collectPreorder(const DepartmentNode* n, std::vector<std::string>& out);
+    static void collectPostorder(const DepartmentNode* n, std::vector<std::string>& out);
+    static void printSequence(const std::string& label, const std::vector<std::string>& seq);
 };
+#endif
