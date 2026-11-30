@@ -93,3 +93,7 @@ Favour reviewed Ken's shortest-path code in src/CampusGraph.cpp. She checked tha
 Review: https://github.com/favourpraise2002-netizen/Project2_Milestone1/pull/4#issuecomment-7266487712
 
 Final menu integration: Ademola updated the tree and menu files. Favour ran the combined build on CELL16, identified and fixed the option 16 function-name mismatch, rebuilt successfully, and verified options 3, 4, and 16 through the final menu.
+
+FINAL REFLECTION — ADEMOLA
+
+I created the department tree which included: loading the "departments.txt," adding and searching departments, the indented structure, and the preorder, postorder and level order traversals, in addition to the total departments, leaves departments, height of the tree and maximum number of children. In addition, I created the Final menu which consisted of 17 options in main.cpp, with input handling and the integration of my teammates' facilities and graph menu options into it. Moreover, I went through FacilityDatabase.h, CampusGraph.h, and the common Utils.h, checking for the names of the methods and their corresponding signatures with respect to what was called on in main.cpp so that the code modules work in coordination with one another. There was an error when I noticed that my tree modules were committed on the top level of the repository; hence, they were not included in the compilation since the make file compiled src/*.cpp using "-I include".
