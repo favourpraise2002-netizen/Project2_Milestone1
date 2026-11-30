@@ -1,3 +1,8 @@
+// Purpose: Define the campus graph and navigation functions.
+// Module owner: Ken
+// Responsibilities: Building and connection management,
+// BFS reachability, shortest path and connectivity reporting.
+
 #pragma once
 
 #include "Utils.h"

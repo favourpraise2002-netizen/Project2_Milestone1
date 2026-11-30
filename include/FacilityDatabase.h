@@ -1,5 +1,7 @@
-// Purpose: Facility records, validation, file-order display and hash-based ID search.
-// Module owner: Favour (review and commit your own work).
+// Purpose: Define facility records, searching, validation and reporting.
+// Module owner: Favour Oviosa
+// Responsibilities: Facility management, ID search testing,
+// name and category searches, and category reporting.
 
 #pragma once
 #include "Utils.h"
@@ -26,11 +28,17 @@ public:
 
     // Display all accepted facility records in source order.
     void display() const;
+
+    // Display each category with its facility count and percentage.
     void displayCategoryReport() const;
 
-    // Report format, not-found and found as separate outcomes.
+    // Search by ID using the custom hash table.
     void searchID(const std::string& userInput) const;
+
+    // Search by complete facility name, ignoring capitalization.
     void searchName(const std::string& userInput) const;
+
+    // Search by complete category, ignoring capitalization.
     void searchCategory(const std::string& userInput) const;
 
     // Print capacity, accepted keys and collision count.

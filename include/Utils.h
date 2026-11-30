@@ -1,5 +1,7 @@
 // Purpose: Shared text-file parsing and validation helpers.
-// Author: Project 2 team starter; confirm individual authors before submission.
+// Source: Project 2 shared starter code.
+// Responsibilities: String normalization, field parsing,
+// validation warnings, loading summaries and file paths.
 #pragma once
 #include <cstddef>
 #include <string>

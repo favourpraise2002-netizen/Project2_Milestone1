@@ -281,3 +281,70 @@ Input: Instructor data and a scripted final-menu run covering facilities, graph,
 Runtime: ASAN_OPTIONS=detect_leaks=1:halt_on_error=1
 Expected: Clean exit with no sanitizer diagnostics.
 Actual: Program exited cleanly. AddressSanitizer reported no errors. PASS.
+
+FINAL EXACT-NAME SEARCH VERIFICATION
+November 29, 2026 - UNT CELL16
+
+Build command: make clean && make
+Actual: Successful compilation with no visible errors or warnings.
+Result: PASS
+
+Input directory: data/
+
+Option 3: lab a
+Expected: 0 matches.
+Actual: 0 matches. PASS.
+
+Option 3: room 101 with surrounding spaces
+Expected: F005 and F007 in file order, 2 matches.
+Actual: F005 and F007 in file order, 2 matches. PASS.
+
+Option 3: ROOM 101
+Expected: 2 matches.
+Actual: 2 matches. PASS.
+
+Option 3: Computer Lab A
+Expected: F004, 1 match.
+Actual: F004, 1 match. PASS.
+
+Option 3: Moon Room
+Expected: 0 matches.
+Actual: 0 matches. PASS.
+
+Option 4: cLaSsRoOm
+Expected: 3 matches.
+Actual: 3 matches. PASS.
+
+Option 16:
+Expected: Total facilities: 10.
+Actual: Total facilities: 10. PASS.
+
+Option 0:
+Expected: Clean exit.
+Actual: Exiting. PASS.
+
+The earlier partial-name search behavior has been replaced
+with complete, case-insensitive facility name matching.
+
+FINAL REGRESSION AND MEMORY VERIFICATION
+November 29, 2026 - UNT CELL16
+
+Sample regression checks:
+Facility count: Expected 10; actual 10. PASS.
+ID search f004: Expected Computer Lab A; actual matched. PASS.
+Graph: Expected 7 buildings and 6 connections; actual matched. PASS.
+BFS from Library: Expected 6 of 7 reachable; actual matched. PASS.
+Shortest path Library to Gym: Expected 2 connections; actual 2. PASS.
+Department traversals: Preorder, postorder and level-order displayed.
+Department statistics: Expected 7 departments, 4 leaves, height 2,
+maximum children 2; actual matched. PASS.
+Connectivity: Expected Student Union degree 3, Observatory isolated,
+and 2 connected components; actual matched. PASS.
+Invalid menu inputs abc and 19: Expected errors; actual matched. PASS.
+Exit: PASS.
+
+Final AddressSanitizer memory check:
+Compiled with -fsanitize=address and leak detection enabled.
+Expected: Clean exit without sanitizer diagnostics.
+Actual: Exit code 0 with no sanitizer errors shown.
+Result: PASS.

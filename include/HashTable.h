@@ -1,5 +1,8 @@
 // Purpose: Custom facility-ID hash table with separate chaining and diagnostics.
-// Module owner: Favour (review and commit your own work).
+// Module owner: Favour Oviosa
+// Responsibilities: Hash table testing, facility ID lookup,
+// duplicate ID validation and collision testing.
+
 #pragma once
 #include <cstddef>
 #include <string>

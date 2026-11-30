@@ -1,5 +1,7 @@
 // Purpose: Implement custom string hashing, lookup and separate-chain insertion.
-// Module owner: Favour (review and commit your own work).
+// Module owner: Favour Oviosa
+// Responsibilities: Hash table testing, facility ID lookup,
+// duplicate ID validation and collision testing.
 #include "HashTable.h"
 #include "Utils.h"
 

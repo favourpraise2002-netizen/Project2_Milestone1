@@ -21,9 +21,11 @@ file, it reports the number of accepted and rejected records.
 
 Main modules
 - FacilityDatabase stores accepted facilities in file order. Name search
-  matches part of a name; category search matches a whole category. Both
-  ignore capitalization and surrounding whitespace. The category report
-  shows counts, percentages to one decimal place, and the total.
+  matches the complete facility name; category search matches the complete
+  category. Both ignore capitalization and surrounding whitespace.
+  Matching facilities are displayed in their original file order.
+  The category report shows counts, percentages to one decimal place,
+  and the total.
 - HashTable supports facility ID lookup. IDs are converted to uppercase.
   The custom hash multiplies the running hash by 31, adds the next character,
   and takes the remainder using the bucket count. Separate chaining lets

@@ -1,5 +1,7 @@
 // Purpose: Shared parsing helpers used by the four data loaders.
-// Author: Project 2 team starter; confirm individual authors before submission.
+// Source: Project 2 shared starter code.
+// Responsibilities: String normalization, field parsing,
+// validation warnings, loading summaries and file paths.
 #include "Utils.h"
 #include <iostream>
 #include <cctype>

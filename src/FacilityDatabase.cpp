@@ -1,6 +1,8 @@
 
 // Purpose: Validate, display, search and report facility records.
-// Module owner: Favour (review and commit your own work).
+// Module owner: Favour Oviosa
+// Responsibilities: Facility management, ID search testing,
+// name and category searches, and category reporting.
 
 #include "FacilityDatabase.h"
 #include "CampusGraph.h"
@@ -164,7 +166,8 @@ void FacilityDatabase::displayCategoryReport() const {
     std::cout << "Total facilities: " << total << '\n';
 }
 
-// Search facilities by name.
+// Search by complete facility name, ignoring capitalization.
+// Display all matching facilities in their original file order.
 void FacilityDatabase::searchName(const std::string& userInput) const {
     std::string name = upper(trim(userInput));
 
@@ -176,7 +179,7 @@ void FacilityDatabase::searchName(const std::string& userInput) const {
     int matches = 0;
 
     for (const auto& f : facilities_) {
-        if (upper(f.name).find(name) != std::string::npos) {
+        if (upper(f.name)== name) {
             std::cout << f.id << " | " << f.name << " | "
                       << f.building << " | " << f.category << '\n';
             ++matches;

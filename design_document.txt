@@ -2,10 +2,11 @@ PROJECT 2 FINAL DESIGN DOCUMENT
 Smart Campus Navigation and Facility Analytics System
 
 Input normalization and validation:
-Shared Utils helper reads full lines with getline; trims spaces, tabs, CR/LF
-without changing internal spaces, ignores blank and first-nonspace # comments,
-and splits preserving empty fields. Each module warns with file, physical line
-number, and reason, and continues. Loaders run in the required order.
+Each loader reads full lines with getline. Shared Utils helpers trim
+spaces, tabs, CR/LF without changing internal spaces, ignore blank lines
+and full-line comments, and split fields while preserving empty fields.
+Each module warns with file, physical line number, and reason, and
+continues. Loaders run in the required order.
 
 Facility database:
 A std::vector<Facility> keeps accepted facilities in original file order.
@@ -15,56 +16,90 @@ rejected without changing the original record, table or collision count.
 Facility building names use the canonical spelling from buildings.txt.
 
 Custom hash table:
-We implement a hash function ourselves (NOT std::hash, map or unordered_map).
-For every character c in the normalized ID, initialize h=0 and update:
+The program uses a custom hash function, not std::hash, map or unordered_map.
+Initialize h=0 once. For every character c in the normalized ID, update:
     h = (31 * h + unsigned ASCII value(c)) % capacity
 The resulting bucket index always lies from 0 to capacity-1.
 
-Collision strategy: separate chaining with a vector of key/index pairs in
- each bucket. This handles all accepted records without a maximum number of
- keys. We chose separate chaining because it is easy to explain, keeps
- lookup restricted to one bucket, and supports arbitrary record counts.
-Initial capacity: 17 buckets (HashTable::DEFAULT_CAPACITY); no resizing
-is required because chains grow dynamically. There is no "full table" rejection.
-Collision definition: ONE collision if and only if a successfully accepted
-new ID is inserted into a bucket that already contains at least one accepted
-ID. Duplicate attempts are checked first and add ZERO to the collision count.
+Collision strategy:
+Separate chaining with a vector of key/index pairs in each bucket handles
+accepted records without a fixed maximum number of keys. Separate chaining
+keeps lookup restricted to one bucket and allows chains to grow dynamically.
+
+Initial capacity: 17 buckets (HashTable::DEFAULT_CAPACITY). No resizing
+is required because chains grow dynamically. There is no "full table"
+rejection.
+
+Collision definition:
+One collision occurs when a successfully accepted new ID is inserted into
+a bucket that already contains at least one accepted ID. Duplicate attempts
+are checked first and add zero to the collision count.
+
 The diagnostics report bucket capacity, accepted entries and accepted
 collisions. Test IDs F001 and F014 both hash to bucket 11 at capacity 17.
 
 Campus graph:
-Dynamically sized adjacency-list representation: vector of buildings where
-each stores its name and a vector of neighbor indices. It uses memory in
-proportion to the number of buildings and connections, and preserves record
-order and neighbor insertion order. Every accepted undirected edge inserts
-both endpoints but increments total connections once. Duplicate or reversed
-edges, self-edges, and unknown buildings are rejected. An isolated building
-has an empty neighbor list. Building name matching ignores case.
-BFS uses std::queue, and marks nodes visited as they are ENQUEUED. It prints
-visit order, edge distances and the total reachable count including start.
-The same graph object supports display, degrees, and BFS.
+The graph uses a dynamically sized adjacency list. A vector stores buildings,
+and each building stores its name and a vector of neighbor indices. This
+representation uses memory in proportion to the number of buildings and
+connections while preserving building and neighbor insertion order.
+
+Every accepted undirected edge updates both endpoints but increments the
+total connection count once. Duplicate or reversed edges, self-connections,
+and unknown buildings are rejected. An isolated building has an empty
+neighbor list. Building name matching ignores capitalization.
+
+BFS uses std::queue and marks buildings as visited when they are added to
+the queue. It prints visit order, edge distances, and the total reachable
+count, including the starting building. The same graph object supports
+graph display, degree counts, and BFS.
 
 Final graph routes and connectivity:
 Shortest path uses BFS and records each building's first parent. Following
-parents back from the destination reconstructs the route. The connectivity
-report counts components by starting BFS at each still-unvisited building.
-It also lists isolated buildings and every building tied for highest degree.
+parents back from the destination reconstructs the route. The route is
+displayed from the starting building to the destination, along with the
+number of connections.
+
+The connectivity report counts connected components by starting BFS at
+each unvisited building. It also reports total buildings and connections,
+isolated buildings, and every building tied for the highest degree.
 
 Department general tree:
-Each department can have multiple children. Preorder visits the parent
-first, postorder visits its children first, and level-order uses a queue.
-The statistics report shows department count, leaves, height, and maximum
-children. The destructor recursively deletes children before their parent.
+Each department can have multiple children. Children remain in the order
+they were added. Each node stores its name, parent, children, and depth.
+
+Preorder visits the parent first, postorder visits its children first,
+and level-order uses a queue to visit departments by depth.
+
+The statistics report shows the total department count, leaf departments,
+tree height, and maximum number of children belonging to one department.
+The destructor recursively deletes children before their parent to release
+allocated tree memory.
 
 Modules/classes:
-Utils: parsing and warnings; HashTable: bucket hashing and key lookup;
-FacilityDatabase: facility records, file validations, display and ID lookup;
-CampusGraph: building/edge loading, adjacency, BFS and graph statistics;
-DepartmentTree: general-tree load, insertion, search and traversals;
-main: only loader coordination, prompts and numbered menu.
+Utils: Shared parsing, normalization, warnings, and loading summaries.
+HashTable: Custom bucket hashing, collision handling, and key lookup.
+FacilityDatabase: Facility records, validation, display, searches, and
+category reporting.
+CampusGraph: Building and connection loading, adjacency lists, BFS,
+shortest paths, and connectivity reporting.
+DepartmentTree: General-tree loading, insertion, searching, traversals,
+hierarchy display, and statistics.
+main: File loading coordination, input validation, prompts, and the
+numbered interactive menu.
 
-Final facility searches and category report
+Final facility searches and category report:
+Name search trims spaces around the input and matches the complete
+facility name, ignoring capitalization. Category search uses a complete
+category name and also ignores capitalization. Both searches scan the
+accepted facilities in file order, print every match, and show the
+match count. Facility ID search continues to use the custom hash table.
 
-Name search trims spaces around the input and matches any part of a facility name, ignoring capitalization. Category search uses a complete category name and also ignores capitalization. Both searches scan the accepted facilities in file order, print every match, and show the match count. Facility ID search continues to use the custom hash table.
+The category report counts accepted facilities by category. It groups
+spellings such as "Computer Lab" and "computer lab" together and displays
+the spelling from the first accepted record.
 
-The category report counts accepted facilities by category. It groups spellings such as "Computer Lab" and "computer lab" together and displays the spelling from the first accepted record. Each percentage is 100.0 times the category count divided by the total number of accepted facilities, displayed to one decimal place. If there are no facilities, the report displays a total of zero and returns before calculating percentages.
+Each percentage is calculated as 100.0 times the category count divided
+by the total number of accepted facilities. Percentages are displayed
+to one decimal place. If there are no facilities, the report displays
+a total of zero and returns before calculating percentages.

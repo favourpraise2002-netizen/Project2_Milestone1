@@ -1,3 +1,8 @@
+// Purpose: Define the department hierarchy and tree operations.
+// Module owner: Ademola
+// Responsibilities: Department management, tree traversals,
+// hierarchy display and department statistics.
+
 #ifndef DEPARTMENT_TREE_H
 #define DEPARTMENT_TREE_H
 #include "Utils.h"

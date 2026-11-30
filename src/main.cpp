@@ -1,3 +1,8 @@
+// Purpose: Load campus data and coordinate the interactive menu.
+// Module owner: Ademola
+// Responsibilities: Menu integration, input validation,
+// file loading coordination and program execution.
+
 #include "CampusGraph.h"
 #include "DepartmentTree.h"
 #include "FacilityDatabase.h"
@@ -5,7 +10,7 @@
 #include <iostream>
 #include <string>
 
-// prints the menu, numbers have to match the assignment and 0 is exit
+// Display the final menu with options 1-17 and exit options 0 and 18.
 static void printMenu() {
     std::cout << "\n--- Smart Campus: Final ---\n"
               << "1. View all facilities\n"
@@ -34,7 +39,7 @@ static bool getNonblankName(const std::string& prompt, std::string& name) {
     if (name.empty()) std::cout << "Error: name cannot be blank.\n";
     return !name.empty();
 }
-// turns the input into a menu number (0-17), returns -1 if its not valid
+// Convert input to a menu number from 0 to 18, or return -1 if invalid.
 static int parseChoice(const std::string& line) {
     std::string s = trim(line);
     if (s.empty()) return -1;

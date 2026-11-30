@@ -1,3 +1,8 @@
+// Purpose: Implement the department hierarchy and tree operations.
+// Module owner: Ademola
+// Responsibilities: Department loading, insertion, searching,
+// tree traversals, statistics and memory cleanup.
+
 #include "DepartmentTree.h"
 #include <fstream>
 #include <iostream>
