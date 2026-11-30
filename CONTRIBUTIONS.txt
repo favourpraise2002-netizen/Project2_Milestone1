@@ -79,3 +79,7 @@ clean up main.cpp by removing comments.
 MILESTONE 1 — SHARED TESTING AND INTEGRATION
 
 The merged Milestone 1 project compiled on UNT CELL16 on November 8, 2026, with no compilation errors. All 11 automated smoke tests passed after Ken's and Ademola's contributions were merged into the main branch.
+
+Final contribution — ken-final-graph
+
+I added BFS shortest path and the connectivity report. I reviewed the graph display, degree counts, and BFS reachability and ran all 11 Milestone 1 tests again. I corrected the shortest-path output label to match the assignment’s “Number of connections” example. I also tested the Library-to-Gym tie and made my own test to confirm that the order of connections decides which route BFS picks.

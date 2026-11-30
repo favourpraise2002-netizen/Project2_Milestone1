@@ -175,3 +175,52 @@ Input: data/ with menu choices 1, 2 (F004), 8, and 10.
 Expected: Program exits successfully with no memory errors or leak reports.
 Actual: Program exited successfully. AddressSanitizer printed no diagnostics.
 Result: PASS. The combined final menu still needs a separate memory check.
+
+FINAL GRAPH TESTS — KEN
+Environment: macOS, C++17. Build: make.
+Final graph methods tested directly with a temporary C++ driver.
+
+G01 | Sample shortest-path tie
+Input: Library to Gym, data/
+Expected and actual: Library -> Student Union -> Gym, 2 connections.
+Result: PASS
+
+G02 | Custom shortest-path tie
+Input: Start Hall to Finish Hall, testdata/ken_shortest_path_tie/
+Expected and actual: Start Hall -> Zulu Hall -> Finish Hall, 2 connections.
+Result: PASS
+
+G03 | Same start and destination
+Input: Library to Library
+Expected and actual: Library, 0 connections.
+Result: PASS
+
+G04 | Unknown start and unknown destination
+Input: Missing Start to Gym, then Library to Missing Destination
+Expected and actual: Each run printed an unknown-building error naming the missing endpoint.
+Result: PASS
+
+G05 | Disconnected buildings
+Input: Library to Observatory
+Expected and actual: No path from Library to Observatory.
+Result: PASS
+
+G06 | Sample connectivity report
+Input: data/
+Expected and actual: 7 buildings, 6 connections, Student Union highest at
+degree 3, Observatory isolated, 2 connected components.
+Result: PASS
+
+G07 | Connectivity report with tied highest degree
+Input: testdata/ken_shortest_path_tie/
+Expected and actual: 4 buildings, 4 connections, all four halls tied at
+degree 2, no isolated buildings, 1 connected component.
+Result: PASS
+
+G08 | Milestone 1 regression tests
+Command: python3 tests/run_tests.py
+Expected: All 11 smoke tests pass.
+Actual: 11/11 passed, including graph display, degree counts, and BFS reachability.
+Result: PASS
+
+Final menu integration and UNT CELL verification are pending.
