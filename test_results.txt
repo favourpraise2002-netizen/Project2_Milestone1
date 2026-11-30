@@ -246,3 +246,14 @@ Input 18: Expected immediate exit. Actual: Exiting. PASS.
 Input 0: Expected immediate exit. Actual: Exiting. PASS.
 Input 19 followed by 0: Expected an invalid-choice error, then a clean exit.
 Actual: Error: invalid menu choice. Next choice: Exiting. PASS.
+
+Final graph menu tests — UNT CELL16, commit 3089b9a
+Ken implemented the graph features. Favour tested them through the final menu using data/.
+
+Option 8 — Input: Library to Gym.
+Expected: Library -> Student Union -> Gym, 2 connections.
+Actual: Library -> Student Union -> Gym, 2 connections. PASS.
+
+Option 17 — Input: instructor sample graph.
+Expected: 7 buildings, 6 connections, Student Union highest at degree 3, Observatory isolated, 2 connected components.
+Actual: All five values matched. PASS.
