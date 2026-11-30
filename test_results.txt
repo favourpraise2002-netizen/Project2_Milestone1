@@ -98,6 +98,83 @@ Expected: Name: University; Parent: None; Children: 0; Depth: 0; Choice: Univers
 Actual (confirmed excerpts): Name: University; Parent: None; Children: 0; Depth: 0; Choice: University
 Result: PASS (exit code 0)
 
+CELL16 baseline before final facilities changes
+Run: November 28, 2026 at 9:37 PM CST
+Machine: cell16-cse
+Project commit tested: 87ad5fa
+Command: python3 tests/run_tests.py
+T01 PASS Sample load summaries
+T02 PASS Facility searches: found, lowercase, invalid and missing
+T03 PASS Graph display, degrees, isolated building, BFS from library
+T04 PASS Tree root / child / missing and preorder / add
+T05 PASS Collision and duplicate ID: 2 accepted, 1 rejected, 1 collision
+T06 PASS Malformed lines, CRLF, reversed edges, unknown refs, duplicate case
+T07 PASS Empty files, empty tree root addition without parent prompt
+T08 PASS Missing file continues without crash
+T09 PASS Bad menu input/blank names recovers and returns to menu
+T10 PASS Tree rejects repeated names and unknown parents in interactive additions
+T11 PASS Root-only tree reports child count and preorder
+Passed 11/11 smoke tests
+
+Facility category report — sample data
+Input: 10 accepted facilities from data/facilities.txt on CELL16.
+Expected: Library 2 (20.0%), Tutoring Center 1 (10.0%), Student Services Office 1 (10.0%), Computer Lab 2 (20.0%), Classroom 3 (30.0%), Recreation 1 (10.0%). Total 10.
+Actual: All six rows matched the expected counts and percentages. Total facilities: 10.
+Result: PASS using a temporary test menu. Final menu option 16 still needs testing.
+
+Category report on CELL16 — temporary menu
+Input: Two facilities with categories Computer Lab and computer lab
+Expected:
+Computer Lab | 2 | 100.0%
+Total facilities: 2
+Actual:
+Computer Lab | 2 | 100.0%
+Total facilities: 2
+Result: PASS
+
+Category report on CELL16 — temporary menu
+Input: Empty facilities.txt
+Expected:
+No facilities available.
+Total facilities: 0
+Actual:
+No facilities available.
+Total facilities: 0
+Result: PASS
+
+Facility searches — CELL16, temporary menu, instructor data
+Inputs in order: name "lab a", name "Moon Room", category "Moon Category", blank name, blank category
+Expected:
+F004 | Computer Lab A | Science Building | Computer Lab
+Total matches: 1
+No matching facilities found.
+Total matches: 0
+No matching facilities found.
+Total matches: 0
+Search name cannot be empty.
+Search category cannot be empty.
+Actual:
+F004 | Computer Lab A | Science Building | Computer Lab
+Total matches: 1
+No matching facilities found.
+Total matches: 0
+No matching facilities found.
+Total matches: 0
+Search name cannot be empty.
+Search category cannot be empty.
+Result: PASS
+
+CELL16 facility searches — instructor data, temporary menu
+Name input: "  room 101  ". Expected: F005, F007 in order, 2 matches. Actual: F005, F007 in order, 2 matches. PASS.
+Category input: "  cLaSsRoOm  ". Expected: F005, F007, F009 in order, 3 matches. Actual: F005, F007, F009 in order, 3 matches. PASS.
+
+CELL16 memory check — facilities branch at commit 78a5137
+Tool: g++ AddressSanitizer with leak detection enabled. Valgrind was unavailable.
+Build flags: -g -fsanitize=address -fno-omit-frame-pointer
+Input: data/ with menu choices 1, 2 (F004), 8, and 10.
+Expected: Program exits successfully with no memory errors or leak reports.
+Actual: Program exited successfully. AddressSanitizer printed no diagnostics.
+Result: PASS. The combined final menu still needs a separate memory check.
 
 FINAL GRAPH TESTS — KEN
 Environment: macOS, C++17. Build: make.
