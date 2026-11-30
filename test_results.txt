@@ -257,3 +257,20 @@ Actual: Library -> Student Union -> Gym, 2 connections. PASS.
 Option 17 — Input: instructor sample graph.
 Expected: 7 buildings, 6 connections, Student Union highest at degree 3, Observatory isolated, 2 connected components.
 Actual: All five values matched. PASS.
+
+Final department tree tests — UNT CELL16, options 13, 14, and 15
+Ademola implemented the tree features. Favour tested them through the final menu.
+Statistics below are listed as: total departments, leaves, height, maximum children.
+
+Sample tree (data/):
+Expected and actual postorder: Computer Science -> Electrical Engineering -> College of Engineering -> Mathematics -> Physics -> College of Science -> University.
+Expected and actual level-order: University -> College of Engineering -> College of Science -> Computer Science -> Electrical Engineering -> Mathematics -> Physics.
+Expected and actual statistics: 7, 4, 2, 2. PASS.
+
+Empty tree (testdata/empty):
+Expected and actual: Both traversals reported no departments loaded.
+Expected and actual statistics: 0, 0, N/A, 0. PASS.
+
+Root-only tree (testdata/collision):
+Expected and actual: Both traversals printed University once.
+Expected and actual statistics: 1, 1, 0, 0. PASS.
