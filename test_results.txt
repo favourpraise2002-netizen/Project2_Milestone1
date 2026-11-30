@@ -274,3 +274,10 @@ Expected and actual statistics: 0, 0, N/A, 0. PASS.
 Root-only tree (testdata/collision):
 Expected and actual: Both traversals printed University once.
 Expected and actual statistics: 1, 1, 0, 0. PASS.
+
+Final integrated memory check — Favour, UNT CELL16, commit 40e818e
+Build: g++ C++17 with -g -fsanitize=address -fno-omit-frame-pointer.
+Input: Instructor data and a scripted final-menu run covering facilities, graph, and tree operations, including adding and searching for Test Department under University.
+Runtime: ASAN_OPTIONS=detect_leaks=1:halt_on_error=1
+Expected: Clean exit with no sanitizer diagnostics.
+Actual: Program exited cleanly. AddressSanitizer reported no errors. PASS.
