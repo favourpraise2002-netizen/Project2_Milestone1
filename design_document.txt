@@ -1,4 +1,4 @@
-PROJECT 2 MILESTONE 1 DESIGN DOCUMENT
+PROJECT 2 FINAL DESIGN DOCUMENT
 Smart Campus Navigation and Facility Analytics System
 
 Input normalization and validation:
@@ -44,13 +44,17 @@ BFS uses std::queue, and marks nodes visited as they are ENQUEUED. It prints
 visit order, edge distances and the total reachable count including start.
 The same graph object supports display, degrees, and BFS.
 
+Final graph routes and connectivity:
+Shortest path uses BFS and records each building's first parent. Following
+parents back from the destination reconstructs the route. The connectivity
+report counts components by starting BFS at each still-unvisited building.
+It also lists isolated buildings and every building tied for highest degree.
+
 Department general tree:
-A tree node owns a vector of unique_ptr children (any number), and stores
-its parent pointer for searching and depth. An empty tree accepts a new root
-without a parent prompt; other additions require a known earlier parent.
-Loading follows the same rule, with first accepted row requiring NONE.
-Preorder hierarchy prints 4 spaces per level; plain preorder displays a
-single sequence. Smart pointers reclaim child nodes automatically.
+Each department can have multiple children. Preorder visits the parent
+first, postorder visits its children first, and level-order uses a queue.
+The statistics report shows department count, leaves, height, and maximum
+children. The destructor recursively deletes children before their parent.
 
 Modules/classes:
 Utils: parsing and warnings; HashTable: bucket hashing and key lookup;

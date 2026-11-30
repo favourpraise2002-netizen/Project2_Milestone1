@@ -24,8 +24,9 @@ Commits:
 - 7ba76ad — Added facility name and category searches and recorded CELL16 results for matching, missing, and blank inputs.
 
 Testing scope:
-I tested all three final facilities features on CELL16 using a temporary menu. Testing through options 3, 4, and 16 of the combined final menu is still pending.
-
+I first tested all three facilities features using a temporary menu.
+I then verified options 3, 4, and 16 through the combined final menu on
+CELL16 after fixing the category report call. Results are in test_results.txt.
 
 MILESTONE 1 — CONTRIBUTIONS
 

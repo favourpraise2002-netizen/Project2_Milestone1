@@ -36,11 +36,14 @@ Main modules
   The Makefile compiles the implementations in src/ using headers in include/.
 
 Testing and integration
-test_results.txt records test inputs, expected results, actual results, and
-pass/fail outcomes. The original 11 Milestone 1 smoke tests ran on CELL16.
-The name search, category search, and category report also passed separate
-CELL16 tests using a temporary menu. Final menu options 3, 4, and 16 still
-need to be checked in the combined build.
+Final menu options 1 through 17 provide campus operations. Both 18 and 0 exit.
+On UNT CELL16, Favour verified facility searches and the category report,
+the sample shortest path and connectivity report, and department traversals
+and statistics on sample, empty, and root-only trees. The combined build
+also completed a scripted run with AddressSanitizer and leak detection.
+See test_results.txt for inputs, expected results, actual results, and scope.
+tests/run_tests.py is the historical Milestone 1 runner. It uses the old
+menu numbers and rewrites test_results.txt when run.
 
 Project documents
 - design_document.txt explains the data structures and algorithms.
