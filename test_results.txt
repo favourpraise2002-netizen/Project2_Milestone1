@@ -224,3 +224,10 @@ Actual: 11/11 passed, including graph display, degree counts, and BFS reachabili
 Result: PASS
 
 Final menu integration and UNT CELL verification are pending.
+
+Merged regression check — November 29, 2026, UNT CELL16
+Commit tested: 98c724a (main, after merging facilities and graph changes).
+Input: Clean copy from git archive HEAD; ran make and python3 tests/run_tests.py.
+Expected: Successful build and all 11 Milestone 1 smoke tests pass.
+Actual: Build succeeded. T01 through T11 passed. Result: 11/11 PASS.
+Final menu integration tests are still pending.
